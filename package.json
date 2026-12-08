@@ -1,0 +1,27 @@
+{
+  "name": "scroll-scrub-hero",
+  "version": "0.1.0",
+  "description": "A scroll-scrubbed canvas hero from an image sequence: coarse-to-fine preloading, a lighter mobile frame set and a reduced-motion poster. No WebGL, no dependencies.",
+  "type": "module",
+  "main": "src/scroll-scrub-hero.js",
+  "exports": {
+    ".": "./src/scroll-scrub-hero.js",
+    "./math": "./src/frame-math.js",
+    "./preload": "./src/preload-queue.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:docs": "node tools/check-docs.mjs",
+    "demo": "cp src/*.js docs/lib/",
+    "frames": "python3 tools/make_frames.py docs/frames"
+  },
+  "keywords": ["scroll", "scrub", "canvas", "image-sequence", "hero", "animation", "scrollytelling"],
+  "author": "Stanišić (stanisic-dev)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "homepage": "https://stanisic-dev.github.io/scroll-scrub-hero/",
+  "repository": { "type": "git", "url": "https://github.com/stanisic-dev/scroll-scrub-hero.git" }
+}
