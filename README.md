@@ -7,6 +7,8 @@ timeline. Scroll down and it plays, scroll up and it plays backwards. No WebGL, 
 
 **Live demo:** https://stanisic-dev.github.io/scroll-scrub-hero/
 
+![demo](docs/demo.jpg)
+
 ## Background
 
 At [Vendreel](https://vendreel.com) I build product and real-estate sites where the opening scene moves with the
