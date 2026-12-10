@@ -1,11 +1,32 @@
+<!-- scroll-scrub-hero · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://stanisic-dev.github.io/scroll-scrub-hero/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="scroll-scrub-hero — Scroll-scrubbed cinematic hero, zero deps" src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/scroll-scrub-hero/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stanisic-dev/scroll-scrub-hero/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/scroll-scrub-hero/commits/main"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-ff8a3d?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/scroll-scrub-hero"><img alt="JavaScript" src="https://img.shields.io/badge/language-JavaScript-e3a008?style=flat-square&logo=javascript&logoColor=white"></a>
+  <a href="https://stanisic-dev.github.io/scroll-scrub-hero/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ff5a1f?style=flat-square&logo=googlechrome&logoColor=white"></a>
+</p>
+
 # scroll-scrub-hero
 
-[![CI](https://github.com/stanisic-dev/scroll-scrub-hero/actions/workflows/ci.yml/badge.svg)](https://github.com/stanisic-dev/scroll-scrub-hero/actions/workflows/ci.yml)
+**Scroll-scrubbed cinematic hero, zero deps**
 
 A scroll-scrubbed hero for the web: an image sequence drawn to one `<canvas>`, where the scroll position is the
 timeline. Scroll down and it plays, scroll up and it plays backwards. No WebGL, no three.js, no dependencies.
 
-**Live demo:** https://stanisic-dev.github.io/scroll-scrub-hero/
+<p align="center">
+  <a href="https://stanisic-dev.github.io/scroll-scrub-hero/"><img alt="Open the live demo" src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-stanisic--dev.github.io%2Fscroll--scrub--hero-ff5a1f?style=for-the-badge"></a>
+</p>
 
 ![demo](docs/demo.jpg)
 
@@ -100,12 +121,58 @@ The tests check that every frame is reachable from some scroll position, that th
 exactly once and stays coarse to fine, that the queue never runs more requests than allowed, that a jump moves a
 frame to the front, and that one failed image does not stall the rest.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  S["Scroll position<br/>section or own scroller"] --> P["progress 0…1"]
+  P --> FM["frame-math.js<br/>index · cover fit · DPR"]
+  Q["preload-queue.js<br/>coarse-to-fine order"] --> I["loaded frames"]
+  FM --> C["sticky canvas<br/>eases to target frame"]
+  I --> C
+  RM["prefers-reduced-motion"] -.-> PO["poster only"]
+```
+
+
+## Tech stack
+
+- Plain JavaScript (ES modules), zero dependencies
+- Canvas 2D, `requestAnimationFrame`
+- Python + Pillow + NumPy script that draws the demo frames (`tools/make_frames.py`)
+- `node:test`, GitHub Actions, GitHub Pages
+
+
+## Project structure
+
+```text
+package.json
+src/frame-math.js
+src/preload-queue.js
+src/scroll-scrub-hero.js
+test/frame-math.test.js
+test/preload-queue.test.js
+tools/check-docs.mjs
+tools/make_frames.py
+docs/            the browser demo, served by GitHub Pages
+```
+
 ## Limits
 
 - It is a sequence of still images, so it costs bandwidth. For long scenes, a scroll-linked video with dense
   keyframes can be smaller. I use frames when the motion has to be exact.
 - One canvas per instance. Several heroes on one page work, but each downloads its own frames.
 
+## Contributing
+
+Issues and pull requests are welcome. Please keep changes small and run the tests before opening a PR; a bug report with a failing input is the most useful thing you can send me.
+
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
