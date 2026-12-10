@@ -133,14 +133,12 @@ flowchart LR
   RM["prefers-reduced-motion"] -.-> PO["poster only"]
 ```
 
-
 ## Tech stack
 
 - Plain JavaScript (ES modules), zero dependencies
 - Canvas 2D, `requestAnimationFrame`
 - Python + Pillow + NumPy script that draws the demo frames (`tools/make_frames.py`)
 - `node:test`, GitHub Actions, GitHub Pages
-
 
 ## Project structure
 
